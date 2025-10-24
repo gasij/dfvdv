@@ -1,0 +1,23 @@
+[Unit]
+Description=Crypto Analyzer Scheduler
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=jdidksme
+Group=jdidksme
+WorkingDirectory=/home/jdidksme/Desktop/work/ms/inclibe
+ExecStart=/usr/bin/node server/scripts/scheduler.js
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=crypto-analyzer-scheduler
+
+# Environment variables
+Environment=NODE_ENV=production
+Environment=API_BASE_URL=http://localhost:5000
+
+[Install]
+WantedBy=multi-user.target

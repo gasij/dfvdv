@@ -1,0 +1,53 @@
+{
+  "name": "crypto-smart-money-analyzer",
+  "version": "1.0.0",
+  "description": "Smart Money and Fibonacci analysis system for altcoins",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "nodemon server/index.js",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "start": "node server/index.js",
+    "test": "jest",
+    "migrate": "node server/database/migrate.js",
+    "analysis": "node server/scripts/autoAnalysis.js",
+    "scheduler": "node server/scripts/scheduler.js",
+    "futures-signals": "node server/scripts/futuresSignalGenerator.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "ccxt": "^4.1.50",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "mexc-api": "^0.0.23",
+    "moment": "^2.29.4",
+    "node-cron": "^3.0.3",
+    "pg": "^8.11.3",
+    "winston": "^3.11.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.8",
+    "concurrently": "^8.2.2",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "cryptocurrency",
+    "trading",
+    "analysis",
+    "smart-money",
+    "fibonacci",
+    "binance"
+  ],
+  "author": "Crypto Analyzer Team",
+  "license": "MIT"
+}
